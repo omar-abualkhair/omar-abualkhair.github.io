@@ -197,6 +197,51 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13.5px;border-top:1px so
 
     <article class="project">
       <div class="project-head">
+        <ul class="tags"><li>Databricks</li><li>SQL</li><li>ELT</li><li>Statistics</li><li>Power BI</li></ul>
+        <h3>UK Railway Journeys: Revenue, Delays &amp; Refunds</h3>
+        <p><strong>Business case (DEPI graduation project, team OMNI):</strong> a UK rail operator holds one row per ticket sold and needs to know which routes and departure times fail most often, how much revenue sits on disrupted journeys, and whether passengers claim the compensation they are entitled to.</p>
+        <p>The ticket file has no train number, no operator and free-text station names, so on its own it cannot answer any of that. I wrote the Bronze and Silver layers in Databricks (everything loaded as text, then typed and validated by 28 data-quality checks), and the team joined the tickets to official railway evidence: ORR station data, the National Rail timetable and operator Delay Repay rules. The Gold layer is a galaxy schema that counts trains, not only tickets, and it feeds a seven-page Power BI dashboard.</p>
+      </div>
+      <div class="kpis" role="list">
+        <div class="kpi" role="listitem"><b>31,653</b><span>tickets · 19,871 train runs</span></div>
+        <div class="kpi" role="listitem"><b>&pound;741,921</b><span>ticket revenue, Jan–Apr 2024</span></div>
+        <div class="kpi" role="listitem"><b>23.2%</b><span>of revenue on disrupted journeys</span></div>
+        <div class="kpi" role="listitem"><b>84.0%</b><span>of entitled tickets never claimed</span></div>
+      </div>
+      <div class="project-body">
+        <div>
+          <h4>What I did</h4>
+          <ul>
+            <li>Wrote the Bronze and Silver SQL: 11 tables loaded unchanged as STRING, then typed with TRY_CAST, with delay minutes, disruption flags and booking lead time calculated once, in Silver.</li>
+            <li>Built the 28-check Silver quality gate (row counts, parsing failures, totals, business rules), so any dashboard number can be traced Gold &rarr; Silver &rarr; Bronze.</li>
+            <li>Enriched without changing a single ticket: station codes and usage, 64 routes, 14 operators and Delay Repay tiers, with the source file fingerprinted by SHA-256 before and after every build.</li>
+            <li>Tested the findings with Kruskal-Wallis, chi-square and a two-proportion z-test, reporting effect size next to every p-value so "significant" never passed for "important".</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Key findings</h4>
+          <div class="finding">
+            <div><b>Tickets and trains tell different stories</b><small>9.3% of runs disrupted vs 13.2% of tickets: a disrupted run carries 2.16 tickets, an on-time run 1.53</small></div>
+            <div><b>Disruption is a route problem</b><small>Liverpool Lime Street–London Euston holds &pound;92,304 (53.6%) of disrupted revenue; 6 of 64 routes disrupt over half their runs</small></div>
+            <div><b>The hour matters, the weekday does not</b><small>Disruption runs 8.8–10.0% by weekday but 2.0–27.0% by hour; 24 of 576 slots carry half of all disrupted runs</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="shots">
+        <figure><a href="assets/uk-railway-overview.jpg"><img src="assets/uk-railway-overview.jpg" alt="Network at a glance page with revenue, delay and compensation KPI cards" loading="lazy"></a><figcaption>Network at a glance</figcaption></figure>
+        <div class="stack">
+          <figure><a href="assets/uk-railway-breaks.jpg"><img src="assets/uk-railway-breaks.jpg" alt="Where it breaks page with disruption by route and by departure hour" loading="lazy"></a><figcaption>Where it breaks</figcaption></figure>
+          <figure><a href="assets/uk-railway-revenue.jpg"><img src="assets/uk-railway-revenue.jpg" alt="Money at risk page with disrupted revenue by route" loading="lazy"></a><figcaption>Money at risk</figcaption></figure>
+        </div>
+      </div>
+      <div class="project-links">
+        <a class="btn primary" href="https://github.com/omar-abualkhair/uk-railway-journeys-analysis-omni">See the project on GitHub</a>
+      </div>
+    </article>
+
+
+    <article class="project">
+      <div class="project-head">
         <ul class="tags"><li>Power BI</li><li>Power Query M</li><li>DAX</li><li>Data modeling</li></ul>
         <h3>Global Development World Metrics Dashboard</h3>
         <p><strong>Business case (DEPI):</strong> an international economic research organization needs to compare countries' development levels to support policy and investment decisions.</p>
@@ -347,7 +392,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13.5px;border-top:1px so
     <div class="skills">
       <div><h3>Power BI</h3><p>Data modeling, DAX measures, interactive reports, dynamic titles and conditional formatting</p></div>
       <div><h3>Power Query (M)</h3><p>Scripted cleaning, custom functions, type detection, unpivoting, merges</p></div>
-      <div><h3>SQL</h3><p>Joins, aggregations, filtering and querying relational databases</p></div>
+      <div><h3>SQL</h3><p>Joins, aggregations, window functions and layered ELT transforms in Databricks</p></div>
       <div><h3>Excel</h3><p>PivotTables, Power Query, Power Pivot, dashboards and reporting</p></div>
       <div><h3>Python</h3><p>Pandas and NumPy for cleaning and exploratory analysis</p></div>
       <div><h3>Analysis</h3><p>Descriptive statistics, outliers, KPI definition, data storytelling</p></div>
@@ -376,6 +421,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13.5px;border-top:1px so
           <ul>
             <li>Built the Global Development World Metrics dashboard, from raw data to prioritized recommendations.</li>
             <li>Scripted all cleaning in Power Query M on a 263 × 45 text-only dataset (231 countries in the final model).</li>
+            <li>Built the UK Railway graduation project: Bronze and Silver ELT in Databricks on 31,653 tickets, a 28-check data-quality gate and the statistical layer behind a seven-page Power BI dashboard.</li>
           </ul>
         </div>
       </li>
