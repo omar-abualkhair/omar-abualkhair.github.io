@@ -215,7 +215,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13.5px;border-top:1px so
             <li>Wrote the Bronze and Silver SQL: 11 tables loaded unchanged as STRING, then typed with TRY_CAST, with delay minutes, disruption flags and booking lead time calculated once, in Silver.</li>
             <li>Built the 28-check Silver quality gate (row counts, parsing failures, totals, business rules), so any dashboard number can be traced Gold &rarr; Silver &rarr; Bronze.</li>
             <li>Enriched without changing a single ticket: station codes and usage, 64 routes, 14 operators and Delay Repay tiers, with the source file fingerprinted by SHA-256 before and after every build.</li>
-            <li>Tested the findings with Kruskal-Wallis, chi-square and a two-proportion z-test, reporting effect size next to every p-value so "significant" never passed for "important".</li>
+            <li>Built the statistical layer: Kruskal-Wallis, chi-square and a two-proportion z-test, each reported with its effect size, so "significant" never passed for "important".</li>
           </ul>
         </div>
         <div>
@@ -233,6 +233,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13.5px;border-top:1px so
           <figure><a href="assets/uk-railway-breaks.jpg"><img src="assets/uk-railway-breaks.jpg" alt="Where it breaks page with disruption by route and by departure hour" loading="lazy"></a><figcaption>Where it breaks</figcaption></figure>
           <figure><a href="assets/uk-railway-revenue.jpg"><img src="assets/uk-railway-revenue.jpg" alt="Money at risk page with disrupted revenue by route" loading="lazy"></a><figcaption>Money at risk</figcaption></figure>
         </div>
+        <figure style="grid-column:1/-1"><a href="assets/uk-railway-statistics.jpg"><img src="assets/uk-railway-statistics.jpg" alt="Statistical evidence page with four test result cards and the test table" loading="lazy"></a><figcaption>Statistical evidence: four tests, four verdicts</figcaption></figure>
       </div>
       <div class="project-links">
         <a class="btn primary" href="https://github.com/omar-abualkhair/uk-railway-journeys-analysis-omni">See the project on GitHub</a>
